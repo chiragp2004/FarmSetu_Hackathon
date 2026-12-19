@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, IndianRupee, MapPin, Sparkles } from 'lucide-react';
-import { crops, getCrop, getMandi, prices } from '@/data';
+import { crops, getCrop, getMandi, prices, getCropName, getMandiName } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -41,7 +41,7 @@ export default function Compare() {
           <div className="mt-5 space-y-5">
             <Field label={t('crop', language)}>
               <select value={cropId} onChange={(e) => setCropId(e.target.value)}>
-                {crops.map((crop) => <option value={crop.id} key={crop.id}>{crop.name}</option>)}
+                {crops.map((crop) => <option value={crop.id} key={crop.id}>{getCropName(crop.id, language)}</option>)}
               </select>
             </Field>
             <Field label={t('quantityQ', language)}>
@@ -70,7 +70,7 @@ export default function Compare() {
           <Card className="overflow-hidden">
             <div className="border-b border-slate-100 px-5 py-4">
               <h3 className="font-black">{t('yourEstimatedReturns', language)}</h3>
-              <p className="mt-1 text-xs text-slate-400">{getCrop(cropId).name} · {quantity} {t('quintalsLabel', language)}</p>
+              <p className="mt-1 text-xs text-slate-400">{getCropName(cropId, language)} · {quantity} {t('quintalsLabel', language)}</p>
             </div>
             <div className="divide-y divide-slate-100">
               {results.map((result, index) => (
@@ -82,7 +82,7 @@ export default function Compare() {
                       </span>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-black">{result.mandi.name}</h4>
+                          <h4 className="font-black">{getMandiName(result.mandiId, language)}</h4>
                           {index === 0 && <Pill>{t('bestEstReturn', language)}</Pill>}
                         </div>
                         <p className="mt-1 text-xs text-slate-400">{result.mandi.distance} {t('kmLabel', language)} · {t('modalPerQ', language)} {money(result.modal)}/q</p>
@@ -106,7 +106,7 @@ export default function Compare() {
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-100 text-amber-700"><Sparkles size={18} /></span>
               <div>
-                <h3 className="font-black">{t('whyRecommended', language).replace('{mandi}', best.mandi.name)}</h3>
+                <h3 className="font-black">{t('whyRecommended', language).replace('{mandi}', getMandiName(best.mandiId, language))}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   {t('recommendedText', language)}{' '}
                   <strong className="text-emerald-700">{money(best.net - results[results.length - 1].net)}</strong> {t('recommendedText2', language)}

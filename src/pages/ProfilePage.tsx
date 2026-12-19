@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { crops } from '@/data';
+import { crops, getCropName } from '@/data';
 import { Card, Field, PageIntro } from '@/components/ui';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -82,7 +82,7 @@ export default function ProfilePage({
                 onClick={() => toggleCrop(crop.id)}
                 className={`rounded-xl border px-3 py-2 text-xs font-bold ${form.crops.includes(crop.id) ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-200 text-slate-500'}`}
               >
-                {crop.name}
+                {getCropName(crop.id, language)}
               </button>
             ))}
           </div>

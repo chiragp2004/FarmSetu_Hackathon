@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Activity, AlertTriangle, LineChart as LineChartIcon, Search, TrendingUp } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { crops, getCrop, getMandi, prices, trends } from '@/data';
+import { crops, getCrop, getMandi, prices, trends, getCropName, getMandiName, getMandiDistrict } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -35,7 +35,7 @@ export default function MarketPrices() {
               cropId === item.id ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-200' : 'bg-white text-slate-500 shadow-sm hover:text-emerald-700'
             }`}
           >
-            {item.name}
+            {getCropName(item.id, language)}
           </button>
         ))}
       </div>
@@ -46,7 +46,7 @@ export default function MarketPrices() {
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-50 text-xl text-amber-600">{crop.icon}</span>
             <div>
-              <h3 className="font-black">{crop.name} {t('mandiSnapshot', language)}</h3>
+              <h3 className="font-black">{getCropName(cropId, language)} {t('mandiSnapshot', language)}</h3>
               <p className="text-xs text-slate-400">{t('allPricesPerQ', language)}</p>
             </div>
           </div>
@@ -69,8 +69,8 @@ export default function MarketPrices() {
             return (
               <div key={record.mandiId} className="grid gap-2 px-5 py-4 sm:grid-cols-[1.3fr_1fr_1fr_1fr_.7fr] sm:items-center sm:gap-4">
                 <div>
-                  <p className="font-black">{mandi.name} <span className="ml-1 align-middle"><Pill tone="green">{mandi.distance} km</Pill></span></p>
-                  <p className="mt-1 text-xs text-slate-400">{mandi.district} · {t('marketDate', language)}</p>
+                  <p className="font-black">{getMandiName(record.mandiId, language)} <span className="ml-1 align-middle"><Pill tone="green">{mandi.distance} km</Pill></span></p>
+                  <p className="mt-1 text-xs text-slate-400">{getMandiDistrict(record.mandiId, language)} · {t('marketDate', language)}</p>
                 </div>
                 <div><span className="text-[10px] font-bold text-slate-400 sm:hidden">{t('colMin', language)} </span><span className="font-bold">{money(record.min)}</span></div>
                 <div className="font-black text-emerald-700"><span className="text-[10px] font-bold text-slate-400 sm:hidden">{t('colModal', language)} </span>{money(record.modal)}</div>

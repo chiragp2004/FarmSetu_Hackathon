@@ -1,5 +1,5 @@
 export type Crop = { id: string; name: string; hindi: string; marathi: string; icon: string };
-export type Mandi = { id: string; name: string; district: string; distance: number; accent: string };
+export type Mandi = { id: string; name: string; hindi?: string; marathi?: string; district: string; distance: number; accent: string };
 export type PriceRecord = { cropId: string; mandiId: string; min: number; max: number; modal: number; trend: number };
 
 export const crops: Crop[] = [
@@ -11,10 +11,10 @@ export const crops: Crop[] = [
 ];
 
 export const mandis: Mandi[] = [
-  { id: 'nashik', name: 'Nashik', district: 'Nashik', distance: 42, accent: 'green' },
-  { id: 'lasalgaon', name: 'Lasalgaon', district: 'Nashik', distance: 58, accent: 'blue' },
-  { id: 'pune', name: 'Pune', district: 'Pune', distance: 176, accent: 'amber' },
-  { id: 'manmad', name: 'Manmad', district: 'Nashik', distance: 86, accent: 'orange' },
+  { id: 'nashik', name: 'Nashik', hindi: 'नासिक', marathi: 'नाशिक', district: 'Nashik', distance: 42, accent: 'green' },
+  { id: 'lasalgaon', name: 'Lasalgaon', hindi: 'लासलगाव', marathi: 'लासलगाव', district: 'Nashik', distance: 58, accent: 'blue' },
+  { id: 'pune', name: 'Pune', hindi: 'पुणे', marathi: 'पुणे', district: 'Pune', distance: 176, accent: 'amber' },
+  { id: 'manmad', name: 'Manmad', hindi: 'मनमाड', marathi: 'मनमाड', district: 'Nashik', distance: 86, accent: 'orange' },
 ];
 
 export const prices: PriceRecord[] = [
@@ -84,4 +84,28 @@ export function getCrop(cropId: string) {
 
 export function getMandi(mandiId: string) {
   return mandis.find((mandi) => mandi.id === mandiId) ?? mandis[0];
+}
+
+export function getCropName(cropId: string, language: 'English' | 'हिंदी' | 'मराठी'): string {
+  const crop = getCrop(cropId);
+  if (language === 'हिंदी') return crop.hindi;
+  if (language === 'मराठी') return crop.marathi;
+  return crop.name;
+}
+
+export function getMandiName(mandiId: string, language: 'English' | 'हिंदी' | 'मराठी'): string {
+  const mandi = getMandi(mandiId);
+  if (language === 'हिंदी') return mandi.hindi || mandi.name;
+  if (language === 'मराठी') return mandi.marathi || mandi.name;
+  return mandi.name;
+}
+
+export function getMandiDistrict(mandiId: string, language: 'English' | 'हिंदी' | 'मराठी'): string {
+  const mandi = getMandi(mandiId);
+  // Add translations for district names
+  const districtTranslations: Record<string, Record<string, string>> = {
+    'Nashik': { 'English': 'Nashik', 'हिंदी': 'नासिक', 'मराठी': 'नाशिक' },
+    'Pune': { 'English': 'Pune', 'हिंदी': 'पुणे', 'मराठी': 'पुणे' },
+  };
+  return districtTranslations[mandi.district]?.[language] ?? mandi.district;
 }

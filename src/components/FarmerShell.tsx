@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { MapPin } from 'lucide-react';
 import { Logo } from '@/components/ui';
-import { readStorage, saveStorage } from '@/utils';
+import { readStorage, saveStorage, getDistrictName } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
 import type { Profile, NotificationItem } from '@/types';
@@ -66,7 +66,7 @@ export default function FarmerShell({
             <div className="min-w-0">
               <p className="truncate text-sm font-black">{profile.name}</p>
               <p className="mt-0.5 flex items-center gap-1 text-xs text-emerald-700">
-                <MapPin size={11} /> {profile.district}
+                <MapPin size={11} /> {getDistrictName(profile.district, language)}
               </p>
             </div>
           </div>

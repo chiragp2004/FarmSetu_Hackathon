@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Check, IndianRupee, Truck } from 'lucide-react';
+import { crops, getCropName } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -24,7 +25,7 @@ function ProfitCalculator({ onTransport, language }: { onTransport: () => void; 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <Field label={t('crop', language)}>
             <select defaultValue="onion">
-              <option>Onion</option><option>Tomato</option><option>Soybean</option><option>Wheat</option>
+              {crops.map((crop) => <option key={crop.id} value={crop.id}>{getCropName(crop.id, language)}</option>)}
             </select>
           </Field>
           <Field label={t('quantityQ', language)}>
