@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Leaf, UserRound } from 'lucide-react';
-import { crops } from '@/data';
+import { crops, getCropName } from '@/data';
 import { Logo, Pill, Field } from '@/components/ui';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -138,9 +138,9 @@ export default function AuthPage({
                       </Field>
                       <Field label={t('district', language)}>
                         <select value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })}>
-                          <option>Nashik</option>
-                          <option>Pune</option>
-                          <option>Ahmednagar</option>
+                          <option>{t('nashik', language)}</option>
+                          <option>{t('pune', language)}</option>
+                          <option>{t('ahmednagar', language)}</option>
                         </select>
                       </Field>
                     </div>
@@ -157,7 +157,7 @@ export default function AuthPage({
                                 : 'border-slate-200 text-slate-500'
                             }`}
                           >
-                            {crop.name}
+                            {getCropName(crop.id, language)}
                           </button>
                         ))}
                       </div>

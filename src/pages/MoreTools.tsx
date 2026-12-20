@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Bell, Cloud, MapPin, MessageCircle, Navigation, UserRound, Users } from 'lucide-react';
-import { getPrice, mandis } from '@/data';
+import { getPrice, mandis, getMandiName } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -47,7 +47,7 @@ export default function MoreTools() {
                 <div key={mandi.id} className="flex items-center gap-3 rounded-2xl bg-white/10 p-3">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-amber-300 text-xs font-black text-emerald-950">{index + 1}</span>
                   <div className="flex-1">
-                    <p className="text-sm font-black">{mandi.name}</p>
+                    <p className="text-sm font-black">{getMandiName(mandi.id, language)}</p>
                     <p className="text-xs text-emerald-100/60">{mandi.distance} km · {getPrice('onion', mandi.id).modal ? money(getPrice('onion', mandi.id).modal) : '—'} /q</p>
                   </div>
                 </div>
@@ -67,7 +67,7 @@ export default function MoreTools() {
                   <MapPin size={17} fill="currentColor" />
                 </span>
                 <span className="absolute left-1/2 top-11 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-2 py-1 text-[10px] font-black text-slate-700 shadow-lg">
-                  {mandi.name}
+                  {getMandiName(mandi.id, language)}
                 </span>
               </div>
             ))}

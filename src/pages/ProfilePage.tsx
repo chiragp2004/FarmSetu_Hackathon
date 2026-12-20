@@ -41,12 +41,16 @@ export default function ProfilePage({
           <Field label={t('village', language)}><input value={form.village} onChange={(e) => setForm({ ...form, village: e.target.value })} /></Field>
           <Field label={t('district', language)}>
             <select value={form.district} onChange={(e) => setForm({ ...form, district: e.target.value })}>
-              <option>Nashik</option><option>Pune</option><option>Ahmednagar</option>
+              <option>{t('nashik', language)}</option>
+              <option>{t('pune', language)}</option>
+              <option>{t('ahmednagar', language)}</option>
             </select>
           </Field>
           <Field label={t('state', language)}>
             <select value={form.state} onChange={(e) => setForm({ ...form, state: e.target.value })}>
-              <option>Maharashtra</option><option>Madhya Pradesh</option><option>Rajasthan</option>
+              <option>{t('maharashtra', language)}</option>
+              <option>{t('madhyaPradesh', language)}</option>
+              <option>{t('rajasthan', language)}</option>
             </select>
           </Field>
           <div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { crops, getCrop, getMandi, initialAlerts, mandis } from '@/data';
+import { crops, getCrop, getMandi, initialAlerts, mandis, getCropName, getMandiName } from '@/data';
 import { readStorage, saveStorage, money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -39,12 +39,12 @@ export default function AlertsPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label={t('crop', language)}>
               <select value={cropId} onChange={(e) => setCropId(e.target.value)}>
-                {crops.map((crop) => <option key={crop.id} value={crop.id}>{crop.name}</option>)}
+                {crops.map((crop) => <option key={crop.id} value={crop.id}>{getCropName(crop.id, language)}</option>)}
               </select>
             </Field>
             <Field label={t('mandi', language)}>
               <select value={mandiId} onChange={(e) => setMandiId(e.target.value)}>
-                {mandis.map((mandi) => <option key={mandi.id} value={mandi.id}>{mandi.name}</option>)}
+                {mandis.map((mandi) => <option key={mandi.id} value={mandi.id}>{getMandiName(mandi.id, language)}</option>)}
               </select>
             </Field>
             <Field label={t('notifyAbove', language)}>
@@ -67,7 +67,7 @@ export default function AlertsPage() {
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-50 text-xl text-amber-600">{crop.icon}</span>
               <div className="min-w-[170px] flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-black">{crop.name} {t('at', language)} {mandi.name}</h3>
+                  <h3 className="font-black">{getCropName(alert.cropId, language)} {t('at', language)} {getMandiName(alert.mandiId, language)}</h3>
                   <Pill tone={alert.status === 'Triggered' ? 'amber' : 'green'}>{alert.status}</Pill>
                 </div>
                 <p className="mt-1 text-sm text-slate-500">{t('notifyWhenAbove', language)} <strong>{money(alert.target)}{t('perQ', language)}</strong></p>

@@ -239,6 +239,29 @@ export const ui: Dict = {
   useEstimate:       { English: 'Use this estimate in the calculator above',
                        हिंदी: 'ऊपर दिए गए कैलकुलेटर में इस अनुमान का उपयोग करें',
                        मराठी: 'वरील कॅल्क्युलेटरमध्ये हा अनुमान वापरा' },
+
+  // Expense labels for CalculatorPage
+  expTransport:      { English: 'Transport',              हिंदी: 'परिवहन',                मराठी: 'वाहतूक' },
+  expLoading:        { English: 'Loading',                हिंदी: 'लोडिंग',                मराठी: 'लोडिंग' },
+  expPackaging:      { English: 'Packaging',              हिंदी: 'पैकेजिंग',              मराठी: 'पॅकेजिंग' },
+  expMarket:         { English: 'Market charges',         हिंदी: 'बाजार शुल्क',           मराठी: 'बाजार शुल्क' },
+  expOther:          { English: 'Other',                  हिंदी: 'अन्य',                  मराठी: 'अन्य' },
+
+  // ── Districts ────────────────────────────────────────────────────────────────
+  nashik:            { English: 'Nashik',                 हिंदी: 'नासिक',                मराठी: 'नाशिक' },
+  pune:              { English: 'Pune',                   हिंदी: 'पुणे',                 मराठी: 'पुणे' },
+  ahmednagar:        { English: 'Ahmednagar',             हिंदी: 'अहमदनगर',              मराठी: 'अहमदनगर' },
+
+  // ── States ───────────────────────────────────────────────────────────────────
+  maharashtra:       { English: 'Maharashtra',            हिंदी: 'महाराष्ट्र',             मराठी: 'महाराष्ट्र' },
+  madhyaPradesh:     { English: 'Madhya Pradesh',         हिंदी: 'मध्य प्रदेश',           मराठी: 'मध्य प्रदेश' },
+  rajasthan:         { English: 'Rajasthan',              हिंदी: 'राजस्थान',              मराठी: 'राजस्थान' },
+
+  // ── Vehicles ─────────────────────────────────────────────────────────────────
+  tractor:           { English: 'Tractor',                हिंदी: 'ट्रैक्टर',              मराठी: 'ट्रॅक्टर' },
+  pickup:            { English: 'Pickup',                 हिंदी: 'पिकअप',                मराठी: 'पिकअप' },
+  miniTruck:         { English: 'Mini Truck',             हिंदी: 'मिनी ट्रक',             मराठी: 'मिनी ट्रक' },
+  truck:             { English: 'Truck',                  हिंदी: 'ट्रक',                  मराठी: 'ट्रक' },
 };
 
 /** Retrieve a translated string. Falls back to English if key is missing. */

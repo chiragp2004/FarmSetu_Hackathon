@@ -11,9 +11,13 @@ export default function MarketPrices() {
   const { language } = useLanguage();
   const [cropId, setCropId] = useState('onion');
   const [search, setSearch] = useState('');
-  const filtered = prices.filter(
-    (item) => item.cropId === cropId && getMandi(item.mandiId).name.toLowerCase().includes(search.toLowerCase()),
-  );
+  const filtered = prices.filter((item) => {
+    if (item.cropId !== cropId) return false;
+    const mandi = getMandi(item.mandiId);
+    const mandiEnglish = mandi.name.toLowerCase();
+    const mandiLang = getMandiName(item.mandiId, language).toLowerCase();
+    return mandiEnglish.includes(search.toLowerCase()) || mandiLang.includes(search.toLowerCase());
+  });
   const crop = getCrop(cropId);
 
   return (

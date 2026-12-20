@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Bell, Calculator, Cloud, Edit3, IndianRupee, MapPin, Mic, Plus, Sparkles, TrendingUp, Truck } from 'lucide-react';
-import { crops, getCrop, getMandi, prices } from '@/data';
+import { crops, getCrop, getMandi, prices, getCropName, getMandiName } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
 import { t } from '@/i18n';
@@ -42,7 +42,7 @@ export default function Dashboard({ profile }: { profile: Profile }) {
 
       {/* Metric cards */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <MetricCard icon={IndianRupee} label={t('bestModalPrice', language)} value={money(best.modal)} detail={`${getMandi(best.mandiId).name} · ${crop.name}`} tone="green" />
+        <MetricCard icon={IndianRupee} label={t('bestModalPrice', language)} value={money(best.modal)} detail={`${getMandiName(best.mandiId, language)} · ${getCropName(mainCrop, language)}`} tone="green" />
         <MetricCard icon={TrendingUp} label={t('marketMovement', language)} value={`${best.trend > 0 ? '+' : ''}${best.trend}%`} detail={t('vsLast7', language)} tone="amber" />
         <MetricCard icon={Cloud} label={t('nashikWeather', language)} value="28°C" detail="Clear · Rain 10%" tone="blue" />
       </div>
@@ -53,14 +53,14 @@ export default function Dashboard({ profile }: { profile: Profile }) {
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <div>
               <h3 className="font-black">{t('todayMandiPrices', language)}</h3>
-              <p className="mt-1 text-xs text-slate-400">{crop.name} · {t('modalPricePerQ', language)}</p>
+              <p className="mt-1 text-xs text-slate-400">{getCropName(mainCrop, language)} · {t('modalPricePerQ', language)}</p>
             </div>
             <button onClick={() => navigate('/app/prices')} className="text-xs font-black text-emerald-700">
               {t('seeAll', language)} <ArrowRight className="ml-1 inline" size={13} />
             </button>
           </div>
           <div className="divide-y divide-slate-100">
-            {selectedPrices.map((record) => <PriceRow key={record.mandiId} record={record} crop={crop} />)}
+            {selectedPrices.map((record) => <PriceRow key={record.mandiId} record={record} crop={crop} language={language} />)}
           </div>
           <div className="px-5 py-3 text-[11px] text-slate-400">{t('demoDataFooter', language)}</div>
         </Card>
@@ -82,8 +82,8 @@ export default function Dashboard({ profile }: { profile: Profile }) {
                 <button key={cropId} onClick={() => navigate('/app/prices')} className="flex w-full items-center gap-3 rounded-2xl border border-slate-100 p-3 text-left transition hover:border-emerald-200 hover:bg-emerald-50">
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-lg text-amber-600">{item.icon}</span>
                   <span className="flex-1">
-                    <span className="block text-sm font-extrabold">{item.name}</span>
-                    <span className="text-xs text-slate-400">{item.marathi} · {t('marketReady', language)}</span>
+                    <span className="block text-sm font-extrabold">{getCropName(cropId, language)}</span>
+                    <span className="text-xs text-slate-400">{getCropName(cropId, language)} · {t('marketReady', language)}</span>
                   </span>
                   <ArrowRight size={15} className="text-slate-300" />
                 </button>
@@ -118,7 +118,7 @@ export default function Dashboard({ profile }: { profile: Profile }) {
             <h3 className="font-black">{t('ourPickForYou', language)}</h3>
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-600">
-            {t('lasalgaonPickText', language)} {crop.name.toLowerCase()}.
+            {t('lasalgaonPickText', language)} {getCropName(mainCrop, language).toLowerCase()}.
           </p>
           <button onClick={() => navigate('/app/compare')} className="mt-4 text-xs font-black text-emerald-700">
             {t('seeCalculation', language)} <ArrowRight className="ml-1 inline" size={13} />

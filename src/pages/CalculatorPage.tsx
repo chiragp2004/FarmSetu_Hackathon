@@ -3,7 +3,7 @@ import { ArrowRight, Check, IndianRupee, Truck } from 'lucide-react';
 import { crops, getCropName } from '@/data';
 import { money } from '@/utils';
 import { useLanguage } from '@/LanguageContext';
-import { t } from '@/i18n';
+import { t, ui } from '@/i18n';
 import { Card, Field, PageIntro, Pill } from '@/components/ui';
 
 function ProfitCalculator({ onTransport, language }: { onTransport: () => void; language: 'English' | 'हिंदी' | 'मराठी' }) {
@@ -41,17 +41,25 @@ function ProfitCalculator({ onTransport, language }: { onTransport: () => void; 
         <div className="mt-7 border-t border-slate-100 pt-6">
           <h4 className="text-sm font-black">{t('expenses', language)}</h4>
           <div className="mt-4 space-y-3">
-            {Object.entries(expenses).map(([key, value]) => (
-              <div key={key} className="flex items-center gap-3">
-                <label className="w-32 text-sm font-semibold capitalize text-slate-500">
-                  {key === 'market' ? t('marketCharges', language) : key}
-                </label>
-                <div className="relative flex-1">
-                  <IndianRupee size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input className="pl-8" type="number" value={value} onChange={(e) => update(key as keyof typeof expenses, Number(e.target.value))} />
+            {Object.entries(expenses).map(([key, value]) => {
+              let labelKey: keyof typeof ui;
+              if (key === 'transport') labelKey = 'expTransport';
+              else if (key === 'loading') labelKey = 'expLoading';
+              else if (key === 'packaging') labelKey = 'expPackaging';
+              else if (key === 'market') labelKey = 'expMarket';
+              else labelKey = 'expOther';
+              return (
+                <div key={key} className="flex items-center gap-3">
+                  <label className="w-32 text-sm font-semibold capitalize text-slate-500">
+                    {t(labelKey, language)}
+                  </label>
+                  <div className="relative flex-1">
+                    <IndianRupee size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input className="pl-8" type="number" value={value} onChange={(e) => update(key as keyof typeof expenses, Number(e.target.value))} />
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         <button onClick={onTransport} className="mt-6 text-xs font-black text-emerald-700">
@@ -107,7 +115,10 @@ function TransportCalculator({ language }: { language: 'English' | 'हिंद
         <div className="mt-6 space-y-5">
           <Field label={t('vehicle', language)}>
             <select value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
-              <option>Tractor</option><option>Pickup</option><option>Mini Truck</option><option>Truck</option>
+              <option>{t('tractor', language)}</option>
+              <option>{t('pickup', language)}</option>
+              <option>{t('miniTruck', language)}</option>
+              <option>{t('truck', language)}</option>
             </select>
           </Field>
           <div className="grid grid-cols-2 gap-3">

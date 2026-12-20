@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { IndianRupee, Leaf, MapPin } from 'lucide-react';
 import type { IconComponent } from '@/types';
-import type { Crop } from '@/data';
-import { getMandi } from '@/data';
+import type { Crop, Lang } from '@/data';
+import { getMandi, getMandiName, getCropName } from '@/data';
 import { money } from '@/utils';
 import { prices } from '@/data';
 
@@ -90,7 +90,7 @@ export function MetricCard({
   );
 }
 
-export function PriceRow({ record, crop }: { record: typeof prices[number]; crop: Crop }) {
+export function PriceRow({ record, crop, language = 'English' }: { record: typeof prices[number]; crop: Crop; language?: Lang }) {
   const mandi = getMandi(record.mandiId);
   return (
     <div className="flex items-center gap-3 px-5 py-4">
@@ -98,8 +98,8 @@ export function PriceRow({ record, crop }: { record: typeof prices[number]; crop
         <MapPin size={16} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-black">{mandi.name}</p>
-        <p className="text-xs text-slate-400">{mandi.distance} km · {crop.name}</p>
+        <p className="text-sm font-black">{getMandiName(record.mandiId, language)}</p>
+        <p className="text-xs text-slate-400">{mandi.distance} km · {getCropName(crop.id, language)}</p>
       </div>
       <div className="hidden text-right sm:block">
         <p className="text-xs font-bold text-slate-400">Min — Max</p>
